@@ -3,13 +3,12 @@ using System.Collections.Generic;
 
 namespace CinemaManagementSystem
 {
-    // 1. Interface (Lec 7: Contract for displayable objects)
     interface IDisplayable
     {
         void DisplayInfo();
     }
 
-    // 2. Screen Class (Lec 2, 3, 4: Encapsulation & Validation)
+    // 2. Screen Class
     class Screen
     {
         public int ScreenNumber { get; private set; }
@@ -22,7 +21,7 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 3. Movie Class (Lec 5: HAS-A Screen)
+    // 3. Movie Class 
     class Movie : IDisplayable
     {
         public int Id { get; private set; }
@@ -44,7 +43,7 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 4. Inheritance: Person -> Customer (Lec 6: IS-A + base constructor)
+
     class Person
     {
         public string Name { get; private set; }
@@ -70,7 +69,6 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 5. Abstract Class Ticket (Lec 7: Abstraction)
     abstract class Ticket : IDisplayable
     {
         public int TicketId { get; private set; }
@@ -92,7 +90,6 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 6. Derived Ticket Classes (Lec 7: Override & Polymorphism)
     class NormalTicket : Ticket
     {
         public NormalTicket(int id, Movie movie, Customer customer) : base(id, movie, customer) { }
@@ -113,7 +110,6 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 7. Cinema Class - جزئك (Lec 5: Aggregation & One-to-Many Lists)
     class Cinema
     {
         public string Name { get; private set; }
@@ -168,7 +164,6 @@ namespace CinemaManagementSystem
         }
     }
 
-    // 8. Program Entry Point (Lec 2)
     class Program
     {
         static void Main()
